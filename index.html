@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App for Follow-up and To-do List — Made by Gaurav Pathak</title>
+  <meta name="theme-color" content="#0f4c81" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --accent: #0ea5a4;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #16a34a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    .header-top {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 18px auto;
+      padding: 0 16px 60px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+    .full-width {
+      grid-column: 1 / -1;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 4px 9px; font-size: 0.78rem; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #eef4fa;
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .export-bar select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      background: #fff;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 8px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .chip button {
+      border: none;
+      background: transparent;
+      color: #0c4a6e;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .badge-overdue { background: #fee2e2; color: #991b1b; }
+    .badge-today { background: #fef3c7; color: #92400e; }
+    .badge-daily { background: #e0f2fe; color: #075985; }
+    .badge-done { background: #dcfce7; color: #166534; }
+    .badge-nature { background: #ede9fe; color: #5b21b6; }
+    .badge-contact { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .task-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .task-card.overdue { border-left-color: var(--danger); }
+    .task-card.done { border-left-color: var(--success); opacity: 0.85; }
+    .task-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .task-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .task-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+    .task-remarks {
+      margin-top: 8px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border-radius: 6px;
+      border: 1px dashed #cbd5e1;
+      font-size: 0.84rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+  </style>
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js").catch(function() {});
+      });
+    }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>App for Follow-up and To-do List</h1>
+      <p>Made by Gaurav Pathak &bull; 100% Local Offline Storage</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-accent" id="voiceBtn" type="button" onclick="toggleVoice()">🎙️ Voice Command</button>
+      <button class="btn btn-outline" type="button" onclick="copySummary()">📋 Copy Summary</button>
+      <button class="btn btn-outline" type="button" onclick="exportJSON()">💾 Backup JSON</button>
+      <label class="btn btn-outline" style="margin:0;">
+        📂 Import JSON
+        <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importJSON(event)" />
+      </label>
+    </div>
+  </div>
+  <div class="header-top export-bar">
+    <strong style="font-size:0.82rem;color:#0f4c81;">Export Filters:</strong>
+    <select id="expStatus">
+      <option value="all">Export: All Tasks</option>
+      <option value="pending">Export: Pending Only</option>
+      <option value="done">Export: Done Only</option>
+    </select>
+    <select id="expNature">
+      <option value="all">Nature: All</option>
+    </select>
+    <select id="expAdvocate">
+      <option value="all">Advocate: All</option>
+    </select>
+    <select id="expCase">
+      <option value="all">Case / Matter: All</option>
+    </select>
+    <button class="btn btn-outline btn-sm" type="button" onclick="resetExportFilters()">Reset</button>
+    <button class="btn btn-success btn-sm" type="button" onclick="exportCSV()">📊 Excel (.csv)</button>
+    <button class="btn btn-primary btn-sm" type="button" onclick="exportPDF()">🖨️ PDF Report</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Task Entry Form -->
+  <section class="panel">
+    <h2 id="formHeading">Add / Update Follow-Up Task</h2>
+    <form id="taskForm" onsubmit="saveTask(event)">
+      <input type="hidden" id="editId" />
+      <div class="grid">
+        <div class="field full-width">
+          <label for="particulars">Particulars of the Work *</label>
+          <input type="text" id="particulars" required placeholder="e.g., NI Act summons reply - XYZ Traders" />
+        </div>
+        <div class="field">
+          <label for="nature">Nature of Case</label>
+          <select id="nature">
+            <option value="NI Act">NI Act</option>
+            <option value="Notices">Notices</option>
+            <option value="Mines & Minerals">Mines & Minerals</option>
+            <option value="Consumer">Consumer</option>
+            <option value="Civil">Civil</option>
+            <option value="Criminal">Criminal</option>
+            <option value="Cyber">Cyber</option>
+            <option value="Plant / Compliance">Plant / Compliance</option>
+            <option value="Recovery">Recovery</option>
+            <option value="IPR">IPR</option>
+            <option value="Billing / MIS">Billing / MIS</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="contactPerson">Contact Person (Internal)</label>
+          <input type="text" id="contactPerson" placeholder="e.g., Sh. Anil Pathak / Plant HR" />
+        </div>
+        <div class="field">
+          <label for="relatedPersons">Related Persons / Party</label>
+          <input type="text" id="relatedPersons" placeholder="e.g., Opposite party / Dept." />
+        </div>
+        <div class="field">
+          <label for="amount">Value / Amount</label>
+          <input type="text" id="amount" placeholder="e.g., ₹ 5,00,000" />
+        </div>
+        <div class="field">
+          <label for="dueDate">Due Date</label>
+          <input type="date" id="dueDate" />
+        </div>
+        <div class="field">
+          <label for="daysLater">Next Action In (Days)</label>
+          <input type="number" id="daysLater" min="0" placeholder="e.g., 3" oninput="applyDaysLater()" />
+        </div>
+        <div class="field">
+          <label for="advocateInput">Add Advocate (Append-Only)</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="advocateInput" placeholder="e.g., Advocate Sharma" />
+            <button class="btn btn-outline btn-sm" type="button" onclick="addAdvocateFromInput()">+ Add</button>
+          </div>
+          <div id="advocateChips" class="chips"></div>
+        </div>
+        <div class="field">
+          <label for="dailyFollowup">Daily Follow-Up</label>
+          <select id="dailyFollowup">
+            <option value="no">No</option>
+            <option value="yes">Yes (Follow up daily)</option>
+          </select>
+        </div>
+        <div class="field full-width">
+          <label for="remarks">Remarks (Updates, notice sent where, advocate, next step)</label>
+          <textarea id="remarks" placeholder="Write dispatch status, advocate name, next step, and follow-up interval..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-primary" type="submit">Save Task</button>
+        <button class="btn btn-outline" type="button" onclick="clearForm()">Clear Form</button>
+        <button class="btn btn-outline" type="button" onclick="toggleExtractBox()">📧 Email / Text Auto-Extract</button>
+      </div>
+    </form>
+
+    <div id="extractBox" style="display:none;margin-top:14px;padding:12px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;">
+      <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:6px;">Paste Email / Notice Text or Load .eml / .txt / .csv</label>
+      <textarea id="rawExtractText" style="width:100%;min-height:90px;padding:8px;border:1px solid var(--border);border-radius:6px;" placeholder="Paste email content here..."></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="file" accept=".eml,.txt,.csv" onchange="loadExtractFile(event)" />
+        <button class="btn btn-accent btn-sm" type="button" onclick="autoExtractFromText()">Auto-Extract Into Form</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Views & List -->
+  <section class="panel">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setTab('todo', this)">Daily To-Do List</button>
+      <button class="tab-btn" onclick="setTab('today', this)">My Day (Today)</button>
+      <button class="tab-btn" onclick="setTab('overdue', this)">Overdue</button>
+      <button class="tab-btn" onclick="setTab('upcoming', this)">Upcoming</button>
+      <button class="tab-btn" onclick="setTab('all', this)">All Pending</button>
+      <button class="tab-btn" onclick="setTab('completed', this)">Completed</button>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search tasks, advocates, contact person, remarks..." oninput="render()" style="flex:1;min-width:220px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;" />
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" type="button" id="viewCardBtn" onclick="setViewMode('card')">Card View</button>
+        <button class="btn btn-outline btn-sm" type="button" id="viewTableBtn" onclick="setViewMode('table')">Table View</button>
+      </div>
+    </div>
+
+    <div id="taskListContainer"></div>
+  </section>
+</div>
+
+<footer>
+  <strong>Made by Gaurav Pathak</strong> &bull; App for Follow-up and To-do List &bull; Offline Local Storage Mode
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  const STORAGE_KEY = "gaurav_legal_followup_tasks_v1";
+  const NATURES = ["NI Act","Notices","Mines & Minerals","Consumer","Civil","Criminal","Cyber","Plant / Compliance","Recovery","IPR","Billing / MIS","Other"];
+
+  let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  let currentTab = "todo";
+  let viewMode = "card";
+  let formAdvocates = [];
+  let recognition = null;
+  let isListening = false;
+
+  function saveToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    populateExportFilters();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3200);
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return d.toISOString().split("T")[0];
+  }
+
+  function applyDaysLater() {
+    const val = parseInt(document.getElementById("daysLater").value, 10);
+    if (!isNaN(val) && val >= 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + val);
+      document.getElementById("dueDate").value = d.toISOString().split("T")[0];
+      const remEl = document.getElementById("remarks");
+      const marker = `Next action in ${val} days`;
+      if (!remEl.value.includes(marker)) {
+        remEl.value = remEl.value.trim() ? `${remEl.value.trim()} | ${marker}` : marker;
+      }
+    }
+  }
+
+  function mergeAdvocates(existingArr, newNames) {
+    const out = Array.isArray(existingArr) ? [...existingArr] : [];
+    const seen = new Set(out.map(x => x.trim().toLowerCase()));
+    newNames.forEach(raw => {
+      const name = (raw || "").trim();
+      if (name && !seen.has(name.toLowerCase())) {
+        seen.add(name.toLowerCase());
+        out.push(name);
+      }
+    });
+    return out;
+  }
+
+  function renderFormAdvocates() {
+    const box = document.getElementById("advocateChips");
+    box.innerHTML = "";
+    formAdvocates.forEach((name, idx) => {
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.innerHTML = `${escapeHtml(name)} <button type="button" title="Remove advocate" onclick="removeFormAdvocate(${idx})">&times;</button>`;
+      box.appendChild(chip);
+    });
+  }
+
+  function addAdvocateFromInput() {
+    const inp = document.getElementById("advocateInput");
+    const val = inp.value.trim();
+    if (!val) return;
+    const parts = val.split(",").map(s => s.trim()).filter(Boolean);
+    formAdvocates = mergeAdvocates(formAdvocates, parts);
+    const remEl = document.getElementById("remarks");
+    parts.forEach(p => {
+      if (!remEl.value.toLowerCase().includes(p.toLowerCase())) {
+        remEl.value = remEl.value.trim() ? `${remEl.value.trim()} | Advocate: ${p}` : `Advocate: ${p}`;
+      }
+    });
+    inp.value = "";
+    renderFormAdvocates();
+  }
+
+  function removeFormAdvocate(idx) {
+    formAdvocates.splice(idx, 1);
+    renderFormAdvocates();
+  }
+
+  function clearForm() {
+    document.getElementById("taskForm").reset();
+    document.getElementById("editId").value = "";
+    document.getElementById("formHeading").textContent = "Add / Update Follow-Up Task";
+    formAdvocates = [];
+    renderFormAdvocates();
+  }
+
+  function saveTask(e) {
+    e.preventDefault();
+    const pendingAdv = document.getElementById("advocateInput").value.trim();
+    if (pendingAdv) addAdvocateFromInput();
+
+    const id = document.getElementById("editId").value;
+    const particulars = document.getElementById("particulars").value.trim();
+    if (!particulars) return;
+
+    const remarksVal = document.getElementById("remarks").value.trim();
+    if (id) {
+      const idx = tasks.findIndex(t => t.id === id);
+      if (idx !== -1) {
+        const merged = mergeAdvocates(tasks[idx].advocates || [], formAdvocates);
+        tasks[idx] = {
+          ...tasks[idx],
+          particulars,
+          nature: document.getElementById("nature").value,
+          contactPerson: document.getElementById("contactPerson").value.trim(),
+          relatedPersons: document.getElementById("relatedPersons").value.trim(),
+          amount: document.getElementById("amount").value.trim(),
+          dueDate: document.getElementById("dueDate").value,
+          dailyFollowup: document.getElementById("dailyFollowup").value === "yes",
+          advocates: merged,
+          advocate: merged.join(", "),
+          remarks: remarksVal,
+          updatedAt: new Date().toISOString()
+        };
+      }
+      showToast("Task updated successfully.");
+    } else {
+      const advList = mergeAdvocates([], formAdvocates);
+      tasks.unshift({
+        id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        particulars,
+        nature: document.getElementById("nature").value,
+        contactPerson: document.getElementById("contactPerson").value.trim(),
+        relatedPersons: document.getElementById("relatedPersons").value.trim(),
+        amount: document.getElementById("amount").value.trim(),
+        dueDate: document.getElementById("dueDate").value,
+        dailyFollowup: document.getElementById("dailyFollowup").value === "yes",
+        advocates: advList,
+        advocate: advList.join(", "),
+        remarks: remarksVal,
+        status: "pending",
+        createdAt: new Date().toISOString(),
+        completedAt: null
+      });
+      showToast("New task added.");
+    }
+    saveToStorage();
+    clearForm();
+    render();
+  }
+
+  function editTask(id) {
+    const t = tasks.find(x => x.id === id);
+    if (!t) return;
+    document.getElementById("editId").value = t.id;
+    document.getElementById("particulars").value = t.particulars || "";
+    document.getElementById("nature").value = t.nature || "Other";
+    document.getElementById("contactPerson").value = t.contactPerson || "";
+    document.getElementById("relatedPersons").value = t.relatedPersons || "";
+    document.getElementById("amount").value = t.amount || "";
+    document.getElementById("dueDate").value = t.dueDate || "";
+    document.getElementById("dailyFollowup").value = t.dailyFollowup ? "yes" : "no";
+    document.getElementById("remarks").value = t.remarks || "";
+    formAdvocates = Array.isArray(t.advocates) ? [...t.advocates] : (t.advocate ? t.advocate.split(",").map(s => s.trim()).filter(Boolean) : []);
+    renderFormAdvocates();
+    document.getElementById("formHeading").textContent = "Edit Follow-Up Task";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function markDone(id) {
+    const t = tasks.find(x => x.id === id);
+    if (!t) return;
+    t.status = "done";
+    t.completedAt = new Date().toISOString();
+    saveToStorage();
+    render();
+    showToast("Marked as Done.");
+  }
+
+  function reopenTask(id) {
+    const t = tasks.find(x => x.id === id);
+    if (!t) return;
+    t.status = "pending";
+    t.completedAt = null;
+    saveToStorage();
+    render();
+    showToast("Task reopened.");
+  }
+
+  function deleteTask(id) {
+    if (!confirm("Delete this task permanently?")) return;
+    tasks = tasks.filter(x => x.id !== id);
+    saveToStorage();
+    render();
+    showToast("Task deleted.");
+  }
+
+  function setTab(tab, el) {
+    currentTab = tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    if (el) el.classList.add("active");
+    render();
+  }
+
+  function setViewMode(mode) {
+    viewMode = mode;
+    render();
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getFilteredForDisplay() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const today = todayStr();
+    return tasks.filter(t => {
+      if (q) {
+        const hay = [t.particulars, t.nature, t.contactPerson, t.relatedPersons, t.advocate, (t.advocates || []).join(" "), t.amount, t.remarks].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (currentTab === "completed") return t.status === "done";
+      if (t.status === "done") return false;
+      if (currentTab === "today") return t.dueDate === today || t.dailyFollowup;
+      if (currentTab === "overdue") return t.dueDate && t.dueDate < today;
+      if (currentTab === "upcoming") return t.dueDate && t.dueDate > today;
+      return true;
+    });
+  }
+
+  function renderCard(t) {
+    const today = todayStr();
+    const isOverdue = t.status !== "done" && t.dueDate && t.dueDate < today;
+    const isToday = t.status !== "done" && t.dueDate === today;
+    const advs = Array.isArray(t.advocates) && t.advocates.length ? t.advocates.join(", ") : (t.advocate || "");
+    return `
+      <div class="task-card ${isOverdue ? "overdue" : ""} ${t.status === "done" ? "done" : ""}">
+        <div class="task-card-header">
+          <div>
+            <div class="task-title">${escapeHtml(t.particulars)}</div>
+            <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:5px;">
+              <span class="badge badge-nature">${escapeHtml(t.nature || "Other")}</span>
+              ${t.status === "done" ? `<span class="badge badge-done">DONE</span>` : ""}
+              ${isOverdue ? `<span class="badge badge-overdue">OVERDUE</span>` : ""}
+              ${isToday ? `<span class="badge badge-today">DUE TODAY</span>` : ""}
+              ${t.dailyFollowup && t.status !== "done" ? `<span class="badge badge-daily">DAILY FOLLOW-UP</span>` : ""}
+              ${t.contactPerson ? `<span class="badge badge-contact">Internal Contact: ${escapeHtml(t.contactPerson)}</span>` : ""}
+            </div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${t.status === "done"
+              ? `<button class="btn btn-outline btn-sm" onclick="reopenTask('${t.id}')">Reopen</button>`
+              : `<button class="btn btn-success btn-sm" onclick="markDone('${t.id}')">Done</button>`}
+            <button class="btn btn-outline btn-sm" onclick="editTask('${t.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteTask('${t.id}')">Delete</button>
+          </div>
+        </div>
+        <div class="task-meta">
+          ${advs ? `<span><strong>Advocate(s):</strong> ${escapeHtml(advs)}</span>` : ""}
+          ${t.relatedPersons ? `<span><strong>Party:</strong> ${escapeHtml(t.relatedPersons)}</span>` : ""}
+          ${t.amount ? `<span><strong>Value:</strong> ${escapeHtml(t.amount)}</span>` : ""}
+          ${t.dueDate ? `<span><strong>Due:</strong> ${escapeHtml(t.dueDate)}</span>` : ""}
+        </div>
+        ${t.remarks ? `<div class="task-remarks"><strong>Remarks:</strong> ${escapeHtml(t.remarks)}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderTable(list) {
+    if (!list.length) return `<p style="color:#64748b;">No tasks found in this view.</p>`;
+    const rows = list.map(t => {
+      const advs = Array.isArray(t.advocates) && t.advocates.length ? t.advocates.join(", ") : (t.advocate || "");
+      return `
+        <tr>
+          <td><strong>${escapeHtml(t.particulars)}</strong></td>
+          <td>${escapeHtml(t.nature || "Other")}</td>
+          <td>${escapeHtml(t.relatedPersons || "")}</td>
+          <td>${escapeHtml(t.contactPerson || "")}</td>
+          <td>${escapeHtml(advs)}</td>
+          <td>${escapeHtml(t.amount || "")}</td>
+          <td>${escapeHtml(t.dueDate || "")}</td>
+          <td>${escapeHtml(t.remarks || "")}</td>
+          <td>${t.status === "done" ? `<span class="badge badge-done">Done</span>` : "Under Continuation"}</td>
+          <td style="white-space:nowrap;">
+            ${t.status === "done"
+              ? `<button class="btn btn-outline btn-sm" onclick="reopenTask('${t.id}')">Reopen</button>`
+              : `<button class="btn btn-success btn-sm" onclick="markDone('${t.id}')">Done</button>`}
+            <button class="btn btn-outline btn-sm" onclick="editTask('${t.id}')">Edit</button>
+          </td>
+        </tr>`;
+    }).join("");
+    return `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Particulars of the Work</th>
+              <th>Nature of Case</th>
+              <th>Related Persons</th>
+              <th>Contact Person (Internal)</th>
+              <th>Advocate(s)</th>
+              <th>Value / Amount</th>
+              <th>Due Date</th>
+              <th>Remarks</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function render() {
+    const container = document.getElementById("taskListContainer");
+    const list = getFilteredForDisplay();
+    if (!list.length) {
+      container.innerHTML = `<p style="color:#64748b;">No tasks found. Add a task above or try Voice Command.</p>`;
+      return;
+    }
+    if (viewMode === "table") {
+      container.innerHTML = renderTable(list);
+      return;
+    }
+    if (currentTab === "todo") {
+      const today = todayStr();
+      const overdue = list.filter(t => t.dueDate && t.dueDate < today);
+      const daily = list.filter(t => t.dailyFollowup && !(t.dueDate && t.dueDate < today));
+      const others = list.filter(t => !overdue.includes(t) && !daily.includes(t));
+      let html = "";
+      if (overdue.length) html += `<h3 style="color:#991b1b;font-size:0.95rem;">Overdue (${overdue.length})</h3>` + overdue.map(renderCard).join("");
+      if (daily.length) html += `<h3 style="color:#075985;font-size:0.95rem;">Daily Follow-ups (${daily.length})</h3>` + daily.map(renderCard).join("");
+      if (others.length) html += `<h3 style="color:#0f4c81;font-size:0.95rem;">Due Today & Upcoming (${others.length})</h3>` + others.map(renderCard).join("");
+      container.innerHTML = html;
+    } else {
+      container.innerHTML = list.map(renderCard).join("");
+    }
+  }
+
+  function populateExportFilters() {
+    const natEl = document.getElementById("expNature");
+    const advEl = document.getElementById("expAdvocate");
+    const caseEl = document.getElementById("expCase");
+    const prevNat = natEl.value, prevAdv = advEl.value, prevCase = caseEl.value;
+
+    natEl.innerHTML = `<option value="all">Nature: All</option>` + NATURES.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+    if (prevNat) natEl.value = prevNat;
+
+    const advSet = new Set();
+    tasks.forEach(t => {
+      (t.advocates || []).forEach(a => { if (a) advSet.add(a.trim()); });
+      if (t.advocate) t.advocate.split(",").forEach(a => { if (a.trim()) advSet.add(a.trim()); });
+    });
+    advEl.innerHTML = `<option value="all">Advocate: All</option>` + [...advSet].sort().map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join("");
+    if (prevAdv && [...advSet].includes(prevAdv)) advEl.value = prevAdv;
+
+    const caseSet = new Set(tasks.map(t => (t.particulars || "").trim()).filter(Boolean));
+    caseEl.innerHTML = `<option value="all">Case / Matter: All</option>` + [...caseSet].sort().map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    if (prevCase && caseSet.has(prevCase)) caseEl.value = prevCase;
+  }
+
+  function resetExportFilters() {
+    document.getElementById("expStatus").value = "all";
+    document.getElementById("expNature").value = "all";
+    document.getElementById("expAdvocate").value = "all";
+    document.getElementById("expCase").value = "all";
+    showToast("Export filters reset.");
+  }
+
+  function getExportTasks() {
+    const status = document.getElementById("expStatus").value;
+    const nature = document.getElementById("expNature").value;
+    const advocate = document.getElementById("expAdvocate").value;
+    const caseName = document.getElementById("expCase").value;
+    const filtered = tasks.filter(t => {
+      if (status === "pending" && t.status === "done") return false;
+      if (status === "done" && t.status !== "done") return false;
+      if (nature !== "all" && t.nature !== nature) return false;
+      if (advocate !== "all") {
+        const list = (t.advocates || []).map(a => a.trim().toLowerCase());
+        const fallback = (t.advocate || "").toLowerCase();
+        if (!list.includes(advocate.toLowerCase()) && !fallback.includes(advocate.toLowerCase())) return false;
+      }
+      if (caseName !== "all" && (t.particulars || "").trim() !== caseName) return false;
+      return true;
+    });
+    return { filtered, status, nature, advocate, caseName };
+  }
+
+  function csvCell(v) {
+    const s = String(v == null ? "" : v);
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+
+  function exportCSV() {
+    const { filtered, status, nature, advocate, caseName } = getExportTasks();
+    if (!filtered.length) {
+      showToast("No tasks match the selected export filters.");
+      return;
+    }
+    const headers = ["Particulars of the Work","Nature of Case","Related Persons","Contact Person (Internal)","Advocate(s)","Value / Amount","Due Date","Daily Follow-up","Remarks","Status","Created At","Completed At"];
+    const rows = filtered.map(t => {
+      const advs = Array.isArray(t.advocates) && t.advocates.length ? t.advocates.join(", ") : (t.advocate || "");
+      return [
+        t.particulars, t.nature, t.relatedPersons, t.contactPerson, advs, t.amount,
+        t.dueDate, t.dailyFollowup ? "Yes" : "No", t.remarks,
+        t.status === "done" ? "Done" : "Under Continuation", t.createdAt || "", t.completedAt || ""
+      ].map(csvCell).join(",");
+    });
+    const csv = "﻿" + [headers.map(csvCell).join(","), ...rows].join("
+");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    const parts = ["legal_followup", status];
+    if (nature !== "all") parts.push(nature.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+    if (advocate !== "all") parts.push("adv_" + advocate.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+    if (caseName !== "all") parts.push("case");
+    parts.push(todayStr());
+    a.download = parts.join("_") + ".csv";
+    a.click();
+    showToast(`Exported ${filtered.length} task(s) to CSV.`);
+  }
+
+  function exportPDF() {
+    const { filtered, status, nature, advocate, caseName } = getExportTasks();
+    if (!filtered.length) {
+      showToast("No tasks match the selected export filters.");
+      return;
+    }
+    const w = window.open("", "_blank");
+    if (!w) { showToast("Please allow popups to print/save PDF."); return; }
+    const rows = filtered.map((t, i) => {
+      const advs = Array.isArray(t.advocates) && t.advocates.length ? t.advocates.join(", ") : (t.advocate || "");
+      return `<tr>
+        <td>${i + 1}</td>
+        <td><strong>${escapeHtml(t.particulars)}</strong></td>
+        <td>${escapeHtml(t.nature || "Other")}</td>
+        <td>${escapeHtml(t.contactPerson || "")}</td>
+        <td>${escapeHtml(advs)}</td>
+        <td>${escapeHtml(t.amount || "")}</td>
+        <td>${escapeHtml(t.dueDate || "")}</td>
+        <td>${escapeHtml(t.remarks || "")}</td>
+        <td>${t.status === "done" ? "Done" : "Under Continuation"}</td>
+      </tr>`;
+    }).join("");
+    w.document.write(`<!DOCTYPE html><html><head><title>Legal Follow-Up Report</title><style>
+      body{font-family:Arial,sans-serif;padding:20px;color:#1e293b;}
+      h1{margin:0;color:#0f4c81;font-size:18px;}
+      .sub{font-size:12px;color:#475569;margin:4px 0 14px;}
+      table{width:100%;border-collapse:collapse;font-size:11px;}
+      th,td{border:1px solid #cbd5e1;padding:6px;text-align:left;vertical-align:top;}
+      th{background:#0f4c81;color:#fff;}
+      footer{margin-top:16px;font-size:11px;color:#64748b;text-align:center;}
+    </style></head><body>
+      <h1>App for Follow-up and To-do List — Legal Follow-Up Report</h1>
+      <div class="sub">Made by Gaurav Pathak &bull; Status: ${escapeHtml(status)} &bull; Nature: ${escapeHtml(nature)} &bull; Advocate: ${escapeHtml(advocate)} &bull; Case: ${escapeHtml(caseName)} &bull; Tasks: ${filtered.length} &bull; Date: ${todayStr()}</div>
+      <table><thead><tr><th>#</th><th>Particulars</th><th>Nature</th><th>Internal Contact</th><th>Advocate(s)</th><th>Value</th><th>Due</th><th>Remarks</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>
+      <footer>Made by Gaurav Pathak &bull; App for Follow-up and To-do List</footer>
+      <script>window.onload=function(){window.print();}<\/script>
+    </body></html>`);
+    w.document.close();
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `legal_followup_backup_${todayStr()}.json`;
+    a.click();
+    showToast("JSON backup downloaded.");
+  }
+
+  function importJSON(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (!Array.isArray(data)) throw new Error("Invalid format");
+        const existingMap = new Map(tasks.map(t => [t.id, t]));
+        data.forEach(item => {
+          if (item && item.id) {
+            const old = existingMap.get(item.id);
+            const advs = mergeAdvocates(old ? old.advocates : [], item.advocates || (item.advocate ? item.advocate.split(",") : []));
+            existingMap.set(item.id, { ...item, contactPerson: item.contactPerson || "", advocates: advs, advocate: advs.join(", ") });
+          }
+        });
+        tasks = [...existingMap.values()];
+        saveToStorage();
+        render();
+        showToast("JSON backup imported successfully.");
+      } catch (err) {
+        showToast("Invalid JSON backup file.");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  }
+
+  function copySummary() {
+    const list = getFilteredForDisplay();
+    if (!list.length) { showToast("No tasks to copy."); return; }
+    const text = list.map((t, i) => {
+      const advs = (t.advocates || []).join(", ") || t.advocate || "-";
+      return `${i + 1}. ${t.particulars} [${t.nature}] | Contact: ${t.contactPerson || "-"} | Adv: ${advs} | Due: ${t.dueDate || "-"} | Remarks: ${t.remarks || "-"}`;
+    }).join("
+");
+    navigator.clipboard.writeText(text).then(() => showToast("Summary copied to clipboard.")).catch(() => showToast("Copy failed."));
+  }
+
+  function toggleExtractBox() {
+    const b = document.getElementById("extractBox");
+    b.style.display = b.style.display === "none" ? "block" : "none";
+  }
+
+  function loadExtractFile(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => { document.getElementById("rawExtractText").value = ev.target.result; };
+    r.readAsText(f);
+  }
+
+  function parseTextIntoForm(text) {
+    const t = text || "";
+    const low = t.toLowerCase();
+    document.getElementById("particulars").value = t.split(/
+|,/)[0].slice(0, 120).trim();
+
+    if (/ni act|cheque bounce|138/.test(low)) document.getElementById("nature").value = "NI Act";
+    else if (/mines|mining|royalty|mineral/.test(low)) document.getElementById("nature").value = "Mines & Minerals";
+    else if (/consumer/.test(low)) document.getElementById("nature").value = "Consumer";
+    else if (/civil suit|civil/.test(low)) document.getElementById("nature").value = "Civil";
+    else if (/fir|criminal/.test(low)) document.getElementById("nature").value = "Criminal";
+    else if (/cyber/.test(low)) document.getElementById("nature").value = "Cyber";
+    else if (/plant|pollution|labour|compliance/.test(low)) document.getElementById("nature").value = "Plant / Compliance";
+    else if (/recovery/.test(low)) document.getElementById("nature").value = "Recovery";
+    else if (/trademark|ipr/.test(low)) document.getElementById("nature").value = "IPR";
+    else if (/bill|fee|retainer|mis/.test(low)) document.getElementById("nature").value = "Billing / MIS";
+    else if (/notice|show cause/.test(low)) document.getElementById("nature").value = "Notices";
+
+    const amt = t.match(/(?:rs\.?|inr|₹)\s*[\d,]+(?:\.\d+)?(?:\s*(?:lakh|lac|crore|cr))?|\d+(?:\.\d+)?\s*(?:lakh|lac|crore|cr)/i);
+    if (amt) document.getElementById("amount").value = amt[0].trim();
+
+    const advMatches = t.match(/(?:advocate|adv\.?|counsel|lawyer)\s+[A-Za-z. ]{2,30}/gi) || [];
+    if (advMatches.length) {
+      formAdvocates = mergeAdvocates(formAdvocates, advMatches.map(m => m.replace(/[,.;]+$/, "").trim()));
+      renderFormAdvocates();
+    }
+
+    const cpMatch = t.match(/(?:from|referred by|sent by|contact person|assigned by|की तरफ से)\s+([A-Za-z. ]{2,35})/i);
+    if (cpMatch) document.getElementById("contactPerson").value = cpMatch[1].trim();
+
+    const daysMatch = t.match(/(?:due in|after|in)\s+(\d+)\s*(?:day|days|din)/i) || t.match(/(\d+)\s*(?:din baad)/i);
+    if (daysMatch) {
+      document.getElementById("daysLater").value = daysMatch[1];
+      applyDaysLater();
+    }
+
+    if (/follow\s*up\s*daily|daily|roz|रोज़/.test(low)) {
+      document.getElementById("dailyFollowup").value = "yes";
+    }
+
+    const remEl = document.getElementById("remarks");
+    remEl.value = remEl.value.trim() ? `${remEl.value.trim()} | ${t.trim()}` : t.trim();
+    showToast("Details extracted into form.");
+  }
+
+  function autoExtractFromText() {
+    parseTextIntoForm(document.getElementById("rawExtractText").value);
+  }
+
+  function toggleVoice() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      showToast("Voice recognition is not supported in this browser/device.");
+      return;
+    }
+    if (!recognition) {
+      recognition = new SR();
+      recognition.lang = "en-IN";
+      recognition.interimResults = false;
+      recognition.onresult = ev => {
+        const spoken = ev.results[0][0].transcript.trim();
+        const low = spoken.toLowerCase();
+        if (/(done|ho gaya|poora ho gaya|khatam|डन|हो गया|बंद कर दो)/.test(low)) {
+          const hit = tasks.find(t => t.status !== "done" && low.includes(t.particulars.toLowerCase().slice(0, 10)));
+          if (hit) {
+            markDone(hit.id);
+            showToast(`Voice Done: ${hit.particulars}`);
+            return;
+          }
+        }
+        parseTextIntoForm(spoken);
+      };
+      recognition.onerror = () => showToast("Voice input error or permission denied.");
+      recognition.onend = () => {
+        isListening = false;
+        document.getElementById("voiceBtn").textContent = "🎙️ Voice Command";
+      };
+    }
+    if (isListening) {
+      recognition.stop();
+    } else {
+      isListening = true;
+      document.getElementById("voiceBtn").textContent = "⏹️ Listening...";
+      recognition.start();
+    }
+  }
+
+  populateExportFilters();
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "App for Follow-up and To-do List",
+  "short_name": "Follow-Up List",
+  "description": "Made by Gaurav Pathak — Legal Follow-up and To-do List",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a1938",
+  "theme_color": "#0f4c81",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
